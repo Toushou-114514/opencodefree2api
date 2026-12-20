@@ -55,10 +55,10 @@
   --md-sys-elevation-level2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
   --md-sys-elevation-level3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
 
-  /* M3 typography */
-  --md-ref-typeface-brand: "Roboto", "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
-  --md-ref-typeface-plain: "Roboto", "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
-  --md-ref-typeface-mono: "Roboto Mono", "Cascadia Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  /* M3 typography — 使用本机已安装的思源黑体（Noto Sans SC），零 CDN / 零下载 */
+  --md-ref-typeface-brand: "Noto Sans SC", "HarmonyOS Sans SC", "MiSans", "OPPO Sans", "Source Han Sans SC", "Microsoft YaHei UI", "PingFang SC", "DengXian", "Segoe UI", system-ui, sans-serif;
+  --md-ref-typeface-plain: "Noto Sans SC", "HarmonyOS Sans SC", "MiSans", "OPPO Sans", "Source Han Sans SC", "Microsoft YaHei UI", "PingFang SC", "DengXian", "Segoe UI", system-ui, sans-serif;
+  --md-ref-typeface-mono: "JetBrains Mono", "Maple Mono", "Cascadia Code", "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
 
   /* Code / log surfaces follow M3 inverse roles in light mode. */
   --app-code-surface: var(--md-sys-color-inverse-surface);
@@ -519,6 +519,41 @@ code {
   color: var(--md-sys-color-on-error-container);
   border-radius: var(--md-sys-shape-corner-medium);
   background: var(--md-sys-color-error-container);
+}
+
+.quota-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 16px;
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.quota-banner .banner-icon {
+  color: var(--md-sys-color-secondary);
+}
+
+.quota-links,
+.footer-credit a {
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+}
+
+.quota-links a:hover,
+.footer-credit a:hover {
+  border-bottom-color: var(--md-sys-color-primary);
+}
+
+.quota-sep,
+.footer-sep {
+  margin: 0 8px;
+  color: var(--md-sys-color-outline);
 }
 
 .banner-icon {
@@ -1563,8 +1598,21 @@ code {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 6px 18px;
-  padding: 24px 4px 0;
+  padding: 24px 4px 8px;
   color: var(--md-sys-color-on-surface-variant);
+}
+
+.footer-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  flex: 0 0 100%;
+  gap: 2px 0;
+  margin: 10px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
