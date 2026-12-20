@@ -1,0 +1,10 @@
+{
+  "gateway_port": 6767,
+  "opencode_port": 4096,
+  "auto_start": true,
+  "api_key": "sk-opencode-free-6767",
+  "api_keys": [
+    "sk-opencode-free-6767"
+  ],
+  "request_timeout": 300
+}
